@@ -75,6 +75,7 @@ export const SUBMISSION_STATUS = {
   JUDGING: "Judging",
   ACCEPTED: "Accepted",
   WRONG_ANSWER: "Wrong Answer",
+  PRESENTATION_ERROR: "Presentation Error",
   TIME_LIMIT_EXCEEDED: "Time Limit Exceeded",
   MEMORY_LIMIT_EXCEEDED: "Memory Limit Exceeded",
   RUNTIME_ERROR: "Runtime Error",

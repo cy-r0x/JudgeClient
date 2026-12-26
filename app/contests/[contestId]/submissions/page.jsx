@@ -166,6 +166,7 @@ export default function SubmissionsTable({ isAdmin, params }) {
               <option value="">All Verdicts</option>
               <option value="ACCEPTED">Accepted</option>
               <option value="WRONG_ANSWER">Wrong Answer</option>
+              <option value="PRESENTATION_ERROR">Presentation Error</option>
               <option value="TIME_LIMIT_EXCEEDED">Time Limit Exceeded</option>
               <option value="MEMORY_LIMIT_EXCEEDED">Memory Limit Exceeded</option>
               <option value="RUNTIME_ERROR">Runtime Error</option>
