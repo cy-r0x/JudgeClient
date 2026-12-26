@@ -57,8 +57,8 @@ export default function SubmissionsTable({ isAdmin, params }) {
       } else {
         console.log(Array.isArray(data.submissions));
         setSubmissions(Array.isArray(data.submissions) ? data.submissions : []);
-        setTotalPages(data.total_pages || 1);
-        setTotalItems(data.total_item || 0);
+        setTotalPages(data.totalPages || 1);
+        setTotalItems(data.totalItem || 0);
       }
       setLoading(false);
     };
@@ -166,6 +166,7 @@ export default function SubmissionsTable({ isAdmin, params }) {
               <option value="">All Verdicts</option>
               <option value="ACCEPTED">Accepted</option>
               <option value="WRONG_ANSWER">Wrong Answer</option>
+              <option value="PRESENTATION_ERROR">Presentation Error</option>
               <option value="TIME_LIMIT_EXCEEDED">Time Limit Exceeded</option>
               <option value="MEMORY_LIMIT_EXCEEDED">Memory Limit Exceeded</option>
               <option value="RUNTIME_ERROR">Runtime Error</option>

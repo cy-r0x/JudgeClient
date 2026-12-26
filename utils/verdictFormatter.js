@@ -13,6 +13,7 @@ export const getVerdictName = (verdict) => {
     // short codes
     ac: "Accepted",
     wa: "Wrong Answer",
+    pe: "Presentation Error",
     tle: "Time Limit Exceeded",
     mle: "Memory Limit Exceeded",
     re: "Runtime Error",
@@ -22,10 +23,13 @@ export const getVerdictName = (verdict) => {
     // full server status names
     accepted: "Accepted",
     wrong_answer: "Wrong Answer",
+    presentation_error: "Presentation Error",
     time_limit_exceeded: "Time Limit Exceeded",
     memory_limit_exceeded: "Memory Limit Exceeded",
     runtime_error: "Runtime Error",
     compilation_error: "Compilation Error",
+    ie: "Internal Error",
+    internal_error: "Internal Error",
   };
 
   return verdictMap[verdict?.toLowerCase()] || verdict || "Unknown";
@@ -67,6 +71,9 @@ export const getVerdictIcon = (verdict, icons) => {
     case "wa":
     case "wrong_answer":
       return <MdClose className="text-red-500" title="Wrong Answer" />;
+    case "pe":
+    case "presentation_error":
+      return <MdClose className="text-red-500" title="Presentation Error" />;
     case "tle":
     case "time_limit_exceeded":
       return (
@@ -83,6 +90,9 @@ export const getVerdictIcon = (verdict, icons) => {
     case "ce":
     case "compilation_error":
       return <MdClose className="text-red-500" title="Compilation Error" />;
+    case "ie":
+    case "internal_error":
+      return <MdClose className="text-red-500" title="Internal Error" />;
     case "pending":
       return <MdLoop className="text-gray-400 animate-spin" title="Pending" />;
     default:
