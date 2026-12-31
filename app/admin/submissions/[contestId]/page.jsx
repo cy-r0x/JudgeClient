@@ -167,12 +167,16 @@ export default function AdminSubmissions({ params }) {
               className="w-full px-4 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-zinc-200 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
             >
               <option value="">All Verdicts</option>
-              <option value="ac">Accepted</option>
-              <option value="wa">Wrong Answer</option>
-              <option value="tle">Time Limit Exceeded</option>
-              <option value="mle">Memory Limit Exceeded</option>
-              <option value="re">Runtime Error</option>
-              <option value="ce">Compilation Error</option>
+              <option value="ACCEPTED">Accepted</option>
+              <option value="WRONG_ANSWER">Wrong Answer</option>
+              <option value="PRESENTATION_ERROR">Presentation Error</option>
+              <option value="TIME_LIMIT_EXCEEDED">Time Limit Exceeded</option>
+              <option value="MEMORY_LIMIT_EXCEEDED">
+                Memory Limit Exceeded
+              </option>
+              <option value="RUNTIME_ERROR">Runtime Error</option>
+              <option value="COMPILATION_ERROR">Compilation Error</option>
+              <option value="INTERNAL_ERROR">Internal Error</option>
               <option value="Pending">Pending</option>
             </select>
           </div>
@@ -313,7 +317,7 @@ export default function AdminSubmissions({ params }) {
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2">
                       <span className="text-base">
-                        {getVerdictIcon(item.verdict, {
+                        {getVerdictIcon(item.status, {
                           MdOutlineDone,
                           MdClose,
                           MdAccessTime,
@@ -323,25 +327,25 @@ export default function AdminSubmissions({ params }) {
                       </span>
                       <span
                         className={`font-medium text-sm ${getVerdictColor(
-                          item.verdict,
+                          item.status,
                         )}`}
                       >
-                        {getVerdictName(item.verdict)}
+                        {getVerdictName(item.status)}
                       </span>
                     </div>
                   </td>
                   <td className="py-3 px-4">
-                    {item.execution_time
-                      ? `${(item.execution_time * 1000).toFixed(2)} ms`
+                    {item.execTime
+                      ? `${(item.execTime * 1000).toFixed(2)} ms`
                       : "—"}
                   </td>
                   <td className="py-3 px-4">
-                    {item.memory_used
-                      ? `${item.memory_used.toFixed(2)} KB`
+                    {item.execMemory
+                      ? `${item.execMemory.toFixed(2)} KB`
                       : "—"}
                   </td>
                   <td className="py-3 px-4 text-zinc-400">
-                    {getRelativeTime(item.submitted_at)}
+                    {getRelativeTime(item.createdAt)}
                   </td>
                 </tr>
               ))}
